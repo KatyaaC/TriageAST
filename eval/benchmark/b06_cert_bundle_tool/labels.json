@@ -1,0 +1,6 @@
+{
+  "CVE-2026-25645": {
+    "exploitable": true,
+    "why": "calls requests.utils.extract_zipped_paths() directly from the CLI entry point"
+  }
+}

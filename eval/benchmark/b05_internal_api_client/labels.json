@@ -1,0 +1,14 @@
+{
+  "CVE-2024-35195": {
+    "exploitable": true,
+    "why": "first request on the Session uses verify=False, later verify=True requests reuse the pool"
+  },
+  "CVE-2024-47081": {
+    "exploitable": false,
+    "why": "only a hard-coded internal URL is requested; the leak needs a crafted URL"
+  },
+  "CVE-2026-25645": {
+    "exploitable": false,
+    "why": "extract_zipped_paths() is never called directly"
+  }
+}

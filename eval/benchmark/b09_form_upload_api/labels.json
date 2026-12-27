@@ -1,0 +1,6 @@
+{
+  "CVE-2024-24762": {
+    "exploitable": true,
+    "why": "endpoint reads form data via Form(...), which parses Content-Type with python-multipart"
+  }
+}

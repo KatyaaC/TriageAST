@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.4.0",
+  "id": "GHSA-npm0-only-test",
+  "modified": "2024-01-01T00:00:00Z",
+  "published": "2024-01-01T00:00:00Z",
+  "aliases": ["CVE-2099-0001"],
+  "summary": "Synthetic npm-only advisory (must be filtered out of the PyPI index)",
+  "details": "Prototype pollution in lodash.merge.",
+  "affected": [{"package": {"ecosystem": "npm", "name": "lodash"},
+                "ranges": [{"type": "SEMVER", "events": [{"introduced": "0"}, {"fixed": "4.17.21"}]}]}],
+  "references": [],
+  "database_specific": {"cwe_ids": ["CWE-1321"], "severity": "HIGH", "github_reviewed": true}
+}

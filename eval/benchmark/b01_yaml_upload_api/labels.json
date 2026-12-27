@@ -1,0 +1,6 @@
+{
+  "CVE-2020-14343": {
+    "exploitable": true,
+    "why": "untrusted request body reaches yaml.full_load (FullLoader) from a POST route"
+  }
+}

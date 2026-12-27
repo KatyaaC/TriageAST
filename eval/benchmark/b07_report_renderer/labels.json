@@ -1,0 +1,26 @@
+{
+  "CVE-2019-10906": {
+    "exploitable": false,
+    "why": "sandbox escape, but no SandboxedEnvironment and templates are hard-coded constants; attacker never controls template content"
+  },
+  "CVE-2024-56326": {
+    "exploitable": false,
+    "why": "sandbox escape, but no SandboxedEnvironment and templates are hard-coded constants; attacker never controls template content"
+  },
+  "CVE-2025-27516": {
+    "exploitable": false,
+    "why": "sandbox escape, but no SandboxedEnvironment and templates are hard-coded constants; attacker never controls template content"
+  },
+  "CVE-2020-28493": {
+    "exploitable": false,
+    "why": "urlize filter never used in the constant template"
+  },
+  "CVE-2024-22195": {
+    "exploitable": false,
+    "why": "xmlattr filter never used"
+  },
+  "CVE-2024-34064": {
+    "exploitable": false,
+    "why": "xmlattr filter never used"
+  }
+}

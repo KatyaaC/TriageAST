@@ -1,0 +1,22 @@
+{
+  "CVE-2018-18074": {
+    "exploitable": true,
+    "why": "sends HTTP basic auth to a caller-supplied URL with default redirect following"
+  },
+  "CVE-2023-32681": {
+    "exploitable": false,
+    "why": "no proxies configured in code (env-proxy deployments out of scope)"
+  },
+  "CVE-2024-35195": {
+    "exploitable": false,
+    "why": "no explicit Session and no verify=False"
+  },
+  "CVE-2024-47081": {
+    "exploitable": true,
+    "why": "requests to an attacker-influenced URL with trust_env (.netrc) left on"
+  },
+  "CVE-2026-25645": {
+    "exploitable": false,
+    "why": "extract_zipped_paths() is never called directly"
+  }
+}

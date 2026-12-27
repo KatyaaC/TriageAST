@@ -1,0 +1,9 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.env
+qdrant_db/
+eval_results/
+*.zip
+.ipynb_checkpoints/

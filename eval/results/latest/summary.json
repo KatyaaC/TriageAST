@@ -1,0 +1,131 @@
+{
+  "meta": {
+    "timestamp": "2026-12-21T13:32:56+00:00",
+    "llm": "mock",
+    "reranker": "lexical",
+    "embedder": "hashing-128",
+    "benchmark_repos": 10,
+    "alerts": 26,
+    "exploitable_alerts": 9,
+    "benchmark_hash": "3ca1d13a1e141b95",
+    "python": "3.13.18",
+    "seconds": 1.1,
+    "advisory_snapshot": "tests/fixtures/agent_osv"
+  },
+  "rows": [
+    {
+      "system": "baseline",
+      "alerts_flagged": 26,
+      "tp": 9,
+      "fp": 17,
+      "fn": 0,
+      "tn": 0,
+      "fp_reduction_pct": null,
+      "alert_reduction_pct": null,
+      "precision_pct": 34.6,
+      "recall_pct": 100.0,
+      "f1_pct": 51.4,
+      "ndcg_at_5": 0.881,
+      "citation_faithfulness_pct": null,
+      "version_faithfulness_pct": null
+    },
+    {
+      "system": "cve-patchrag",
+      "alerts_flagged": 22,
+      "tp": 9,
+      "fp": 13,
+      "fn": 0,
+      "tn": 4,
+      "fp_reduction_pct": 23.5,
+      "alert_reduction_pct": 15.4,
+      "precision_pct": 40.9,
+      "recall_pct": 100.0,
+      "f1_pct": 58.1,
+      "ndcg_at_5": 0.989,
+      "citation_faithfulness_pct": 100.0,
+      "version_faithfulness_pct": 100.0
+    },
+    {
+      "system": "cve-patchrag-aggressive",
+      "alerts_flagged": 21,
+      "tp": 9,
+      "fp": 12,
+      "fn": 0,
+      "tn": 5,
+      "fp_reduction_pct": 29.4,
+      "alert_reduction_pct": 19.2,
+      "precision_pct": 42.9,
+      "recall_pct": 100.0,
+      "f1_pct": 60.0,
+      "ndcg_at_5": 0.989,
+      "citation_faithfulness_pct": 100.0,
+      "version_faithfulness_pct": 100.0
+    },
+    {
+      "system": "cve-patchrag-reachable-only",
+      "alerts_flagged": 3,
+      "tp": 3,
+      "fp": 0,
+      "fn": 6,
+      "tn": 17,
+      "fp_reduction_pct": 100.0,
+      "alert_reduction_pct": 88.5,
+      "precision_pct": 100.0,
+      "recall_pct": 33.3,
+      "f1_pct": 50.0,
+      "ndcg_at_5": 0.989,
+      "citation_faithfulness_pct": 100.0,
+      "version_faithfulness_pct": 100.0
+    }
+  ],
+  "guardrail_stress": {
+    "patches": 10,
+    "violations_caught": 40,
+    "citation_faithfulness_pre_pct": 50.0,
+    "citation_faithfulness_post_pct": 100.0,
+    "version_faithfulness_pre_pct": 0.0,
+    "version_faithfulness_post_pct": 100.0
+  },
+  "per_repo": {
+    "b01_yaml_upload_api": {
+      "alerts": 1,
+      "exploitable": 1
+    },
+    "b02_safe_config_loader": {
+      "alerts": 1,
+      "exploitable": 0
+    },
+    "b03_legacy_yaml_dead_code": {
+      "alerts": 1,
+      "exploitable": 0
+    },
+    "b04_webhook_client": {
+      "alerts": 5,
+      "exploitable": 2
+    },
+    "b05_internal_api_client": {
+      "alerts": 3,
+      "exploitable": 1
+    },
+    "b06_cert_bundle_tool": {
+      "alerts": 1,
+      "exploitable": 1
+    },
+    "b07_report_renderer": {
+      "alerts": 6,
+      "exploitable": 0
+    },
+    "b08_template_preview_service": {
+      "alerts": 6,
+      "exploitable": 3
+    },
+    "b09_form_upload_api": {
+      "alerts": 1,
+      "exploitable": 1
+    },
+    "b10_json_api": {
+      "alerts": 1,
+      "exploitable": 0
+    }
+  }
+}

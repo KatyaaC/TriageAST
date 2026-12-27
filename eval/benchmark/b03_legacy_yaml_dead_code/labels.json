@@ -1,0 +1,6 @@
+{
+  "CVE-2020-14343": {
+    "exploitable": false,
+    "why": "yaml.full_load exists only in legacy/importer.py, which no entry point imports or calls"
+  }
+}

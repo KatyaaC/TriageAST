@@ -1,0 +1,47 @@
+# OPTIONAL: local stack. On Colab use Qdrant Cloud via QDRANT_URL / QDRANT_API_KEY secrets instead.
+services:
+  qdrant:
+    # Pin the server; qdrant-client warns when client/server minor versions drift apart.
+    image: qdrant/qdrant:${QDRANT_VERSION:-v1.13.4}
+    container_name: cvepatchrag-qdrant
+    ports:
+      - "6333:6333"   # REST
+      - "6334:6334"   # gRPC (faster bulk upserts during ingestion)
+    volumes:
+      - qdrant_storage:/qdrant/storage
+    environment:
+      QDRANT__SERVICE__GRPC_PORT: 6334
+      QDRANT__LOG_LEVEL: INFO
+    healthcheck:
+      # The image ships without curl; bash's /dev/tcp is enough for a liveness probe.
+      test: ["CMD-SHELL", "bash -c ':> /dev/tcp/127.0.0.1/6333' || exit 1"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: cvepatchrag-api
+    depends_on:
+      qdrant:
+        condition: service_healthy
+    ports:
+      - "8000:8000"
+    environment:
+      QDRANT_URL: http://qdrant:6333
+      QDRANT_COLLECTION: advisories
+      FASTEMBED_CACHE_PATH: /models
+      LOG_LEVEL: INFO
+    volumes:
+      - model_cache:/models               # bge-reranker + embedding ONNX weights survive rebuilds
+      - ./data/repos:/repos:ro            # local target repos to scan, mounted read-only
+      - ./data/osv:/data/osv:ro
+    # api/main.py lands in Step 5; until then run only: docker compose up qdrant
+    restart: unless-stopped
+
+volumes:
+  qdrant_storage:
+  model_cache:

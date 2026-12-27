@@ -1,0 +1,26 @@
+{
+  "CVE-2019-10906": {
+    "exploitable": true,
+    "why": "user-authored templates rendered in SandboxedEnvironment; str.format_map escapes it"
+  },
+  "CVE-2025-27516": {
+    "exploitable": true,
+    "why": "user-authored templates in the sandbox; built-in |attr filter reaches str.format"
+  },
+  "CVE-2020-28493": {
+    "exploitable": true,
+    "why": "attacker controls the template and can apply the built-in urlize filter (ReDoS)"
+  },
+  "CVE-2024-56326": {
+    "exploitable": false,
+    "why": "needs an application-provided filter that calls a stored format method; none registered"
+  },
+  "CVE-2024-22195": {
+    "exploitable": false,
+    "why": "xmlattr injection adds nothing when the attacker already authors the whole template"
+  },
+  "CVE-2024-34064": {
+    "exploitable": false,
+    "why": "xmlattr injection adds nothing when the attacker already authors the whole template"
+  }
+}
